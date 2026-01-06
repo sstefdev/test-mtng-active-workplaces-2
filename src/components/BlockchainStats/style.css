@@ -1,0 +1,337 @@
+.BlockchainStats {
+  background: transparent;
+  min-height: calc(100vh - 60px);
+  color: #fff;
+  padding: 40px 20px;
+}
+
+.BlockchainStats .app-header {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.BlockchainStats h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+.BlockchainStats h3 {
+  color: #fff;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 1.6em;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 12px;
+  font-weight: 600;
+}
+
+.BlockchainStats .loader {
+  height: 12em;
+  margin: 2em auto;
+  padding: 10px;
+  width: 12em;
+  text-align: center;
+}
+
+.BlockchainStats .loader svg {
+  height: 12em;
+  width: 12em;
+  display: block;
+  margin: 0 auto;
+}
+
+.BlockchainStats .loader svg path {
+  stroke-width: 0px;
+  fill: #667eea;
+  stroke: none;
+}
+
+.BlockchainStats .loader h3 {
+  margin-top: 20px;
+  border: none;
+  font-size: 1.2em;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ff6b6b;
+  border-radius: 16px;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(255, 107, 107, 0.2);
+}
+
+.error-message h3 {
+  color: #c92a2a;
+  border: none;
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.error-message p {
+  color: #862e2e;
+  margin: 20px 0;
+  font-size: 15px;
+}
+
+.retry-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.retry-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.stats-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.stats-section {
+  margin-bottom: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stats-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.stats-section h3 {
+  color: #1e3c72;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.6em;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.block-details {
+  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.detail-row {
+  display: flex;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+.detail-row:hover {
+  background-color: rgba(102, 126, 234, 0.05);
+  border-radius: 8px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #495057;
+  min-width: 160px;
+  margin-right: 20px;
+  font-size: 15px;
+}
+
+.detail-value {
+  color: #212529;
+  word-break: break-all;
+  flex: 1;
+  font-size: 15px;
+}
+
+.detail-value.hash {
+  font-family: 'Courier New', 'Monaco', monospace;
+  font-size: 0.9em;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.refresh-section {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.refresh-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 14px 35px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.refresh-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.refresh-button:disabled {
+  background: linear-gradient(135deg, #ccc 0%, #bbb 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card {
+  animation: slideUp 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .detail-row {
+    flex-direction: column;
+  }
+  
+  .detail-label {
+    margin-bottom: 8px;
+    min-width: auto;
+  }
+  
+  .BlockchainStats h2 {
+    font-size: 2em;
+  }
+  
+  .BlockchainStats h3 {
+    font-size: 1.3em;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .stats-section {
+    padding: 20px;
+  }
+}
+
+
+
+
+
+

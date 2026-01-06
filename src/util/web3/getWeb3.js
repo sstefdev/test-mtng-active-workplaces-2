@@ -29,9 +29,9 @@ let getWeb3 = new Promise(function(resolve, reject) {
       resolve(store.dispatch(web3Initialized(results)))
     } else {
 
-      // Fallback to localhost if no web3 injection.
+      // Fallback to public provider if no web3 injection.
 
-      let provider = new Web3.providers.HttpProvider('http://localhost:8545')
+      let provider = new Web3.providers.HttpProvider('https://eth.llamarpc.com')
       //const web3 = new Web3(new Web3.providers.HttpProvider('https://mainnet.infura.io/NNpntMduRgVobEEAEUJX'));
       // Main Ethereum Network
       // https://mainnet.infura.io/NNpntMduRgVobEEAEUJX
@@ -59,7 +59,7 @@ let getWeb3 = new Promise(function(resolve, reject) {
         web3Instance: web3
       }
 
-      console.log('No web3 instance injected, using Local web3.');
+      console.log('No web3 instance injected, using public Ethereum provider.');
 
       resolve(store.dispatch(web3Initialized(results)))
     }

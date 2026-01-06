@@ -1,40 +1,80 @@
 .Block {
-  background-color: white;
-  height: 100vh;
-  vertical-align:top;
-  padding: 20px;
-  color: #0c1a2b;
+  background: transparent;
+  min-height: calc(100vh - 60px);
+  vertical-align: top;
+  padding: 40px 20px;
+  color: #fff;
   text-align: center;
+}
+
+.logo-header {
+  margin-bottom: 30px;
 }
 
 .App-logo {
   animation: App-logo-spin infinite 20s linear;
-  height: 80px;
+  height: 100px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
 }
 
-.app-header {
-  padding: 20px;
-  color: #0c1a2b;
-  text-align: center;
-}
-
-.App-header {
-}
-
-.App-title {
-  font-size: 1.5em;
-}
-
-.App-intro {
-  font-size: large;
-}
-
-.block-content {
+.logo-header h2 {
+  font-size: 2.5em;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+  margin-top: 20px;
 }
 
 .block-table {
-  margin: auto;
-  margin-top: 20px;
+  margin: 30px auto;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.block-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.block-table tbody tr:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.tdLabel {
+  font-weight: 600;
+  color: #495057;
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  min-width: 200px;
+}
+
+.block-table td {
+  padding: 16px 20px;
+  color: #212529;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  word-break: break-all;
+}
+
+.block-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.block-table a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.block-table a:hover {
+  color: #764ba2;
+  text-decoration: underline;
 }
 
 @keyframes App-logo-spin {

@@ -1,3 +1,7 @@
+if (require('fs').existsSync('.env')) {
+  require('dotenv').config();
+}
+
 var http = require('http'),
     path = require('path'),
     methods = require('methods'),

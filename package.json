@@ -67,7 +67,7 @@
     "web3-redux": "^0.5.2"
   },
   "scripts": {
-    "start": "concurrently --kill-others \"geth --testnet --rpc --syncmode \"light\" --cache 1024 --rpccorsdomain=*\" \"react-scripts start\"",
+    "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject"
@@ -123,5 +123,8 @@
     "dapp",
     "web3",
     "truffle"
-  ]
+  ],
+  "engines": {
+  "npm": ">=6.0.0"
+  }
 }

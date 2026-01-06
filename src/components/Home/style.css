@@ -1,42 +1,37 @@
 .Home {
-  background-color: white;
-  height: 100vh;
-  vertical-align:top;
-  padding: 20px;
-  color: #0c1a2b;
-}
-
-.top {
-  margin-top: 20px;
-}
-.App-logo {
-  animation: App-logo-spin infinite 20s linear;
-  height: 80px;
-}
-
-.app-header {
-  padding: 20px;
-  color: #0c1a2b;
+  background: transparent;
+  min-height: calc(100vh - 60px);
+  vertical-align: top;
+  padding: 60px 20px;
+  color: #fff;
   text-align: center;
 }
 
-.App-header {
+.top {
+  margin-top: 40px;
 }
 
-.App-title {
-  font-size: 1.5em;
+.Home h2 {
+  font-size: 3.5em;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 2px;
+  margin-bottom: 25px;
 }
 
-.App-intro {
-  font-size: large;
+.Home p {
+  font-size: 1.3em;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
 }
 
-.block-content {
-}
-
-.block-table {
-  margin: auto;
-  margin-top: 20px;
+.App-logo {
+  animation: App-logo-spin infinite 20s linear;
+  height: 120px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  margin-bottom: 30px;
 }
 
 @keyframes App-logo-spin {

@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
 import logo from './logo.svg';
 import './style.css';
-import Block from '../Block/Block.js';
-import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 import Web3 from 'web3';
 import _ from 'lodash';
-const web3 = new Web3(new Web3.providers.HttpProvider('http://localhost:8545'));
+const web3Provider = 'https://eth.llamarpc.com';
+const web3 = new Web3(new Web3.providers.HttpProvider(web3Provider));
 
 // Main Ethereum Network
 // https://mainnet.infura.io/NNpntMduRgVobEEAEUJX
@@ -28,12 +28,6 @@ const web3 = new Web3(new Web3.providers.HttpProvider('http://localhost:8545'));
 // IPFS RPC
 // https://ipfs.infura.io:5001
 
-//create web3 subscription for new ethereum block headers
-const subscription = web3.eth.subscribe('newBlockHeaders', (error, result) => {
-    if (!error)
-        console.log(error);
-})
-
 class BlockExplorer extends Component {
 
   constructor(props) {
@@ -46,45 +40,57 @@ class BlockExplorer extends Component {
   }
 
   componentWillMount() {
-
-    subscription.on("data", function(blockHeader){
-      console.log("blockheader", blockHeader)
-    });
-    console.log("web3 from block explorer", web3.eth.blockNumber)
-
-    // filter.watch((error, result) => {
-    //   const block = web3.eth.getBlock(result, true);
-    //   this.setState({
-    //     curr_block: block.number
-    //   });
-    //   this.getBlocks(block.number);
-    // });
+    this.loadBlocks();
+    this.blockInterval = setInterval(() => {
+      this.loadBlocks();
+    }, 5000);
   }
 
-  // unsubscribes the subscription
-  unsubscribe(){
-    subscription.unsubscribe(function(error, success){
-        if(success)
-            console.log('Successfully unsubscribed!');
+  componentWillUnmount() {
+    if (this.blockInterval) {
+      clearInterval(this.blockInterval);
+    }
+  }
+
+  loadBlocks = () => {
+    web3.eth.getBlockNumber((error, latestBlock) => {
+      if (!error && latestBlock && latestBlock >= 0) {
+        this.setState({ curr_block: latestBlock });
+        this.getBlocks(latestBlock);
+      }
     });
   }
 
   getBlocks(curr_block_no) {
-    const block_ids = [];//this.state.block_ids.slice();
-    const block_hashes = [];//this.state.block_hashes.slice();
+    const block_ids = [];
+    const block_hashes = [];
     let max_blocks = 10;
-    //if (curr_block_no < max_blocks) max_blocks = curr_block_no;
-    for (let i = 0; i < max_blocks; i++, curr_block_no--) {
-      if(curr_block_no) {
-        let currBlockObj = web3.eth.getBlock(curr_block_no);
-        block_ids.push(currBlockObj.number);
-        block_hashes.push(currBlockObj.hash);
+    let blocksLoaded = 0;
+    const totalBlocks = Math.min(max_blocks, curr_block_no + 1);
+
+    if (totalBlocks === 0) {
+      return;
+    }
+
+    for (let i = 0; i < totalBlocks; i++) {
+      const blockNum = curr_block_no - i;
+      if (blockNum >= 0) {
+        web3.eth.getBlock(blockNum, (error, block) => {
+          if (!error && block) {
+            block_ids.push(block.number);
+            block_hashes.push(block.hash);
+            blocksLoaded++;
+
+            if (blocksLoaded === totalBlocks) {
+              this.setState({
+                block_ids: block_ids,
+                block_hashes: block_hashes
+              });
+            }
+          }
+        });
       }
     }
-    this.setState({
-      block_ids: block_ids,
-      block_hashes: block_hashes
-    })
   }
 
   render() {

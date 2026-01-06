@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import logo from '../BlockExplorer/logo.svg';
 import Web3 from 'web3';
 import './style.css';
-const web3 = new Web3(new Web3.providers.HttpProvider('http://localhost:8545'));
+const web3Provider = 'https://eth.llamarpc.com';
+const web3 = new Web3(new Web3.providers.HttpProvider(web3Provider));
 
 class Block extends Component {
 
@@ -32,17 +33,20 @@ class Block extends Component {
 
   getBlockState(block_hash) {
     console.log("Block hash: " + block_hash);
-    // Use web3 to get the Block object
-    let currBlockObj = web3.eth.getBlock(block_hash);
-    console.log(JSON.stringify(currBlockObj));
-    // Set the Component state
-    this.setState({
-      block_id: currBlockObj.number,
-      block_hash: currBlockObj.hash,
-      block_ts: Date(parseInt(this.state.block.timestamp, 10)).toString(),
-      block_txs: parseInt(currBlockObj.transactions.slice().length, 10),
-      block: currBlockObj
-    })
+    web3.eth.getBlock(block_hash, true, (error, currBlockObj) => {
+      if (error) {
+        console.error('Error fetching block:', error);
+        return;
+      }
+      console.log(JSON.stringify(currBlockObj));
+      this.setState({
+        block_id: currBlockObj.number,
+        block_hash: currBlockObj.hash,
+        block_ts: Date(parseInt(currBlockObj.timestamp, 10)).toString(),
+        block_txs: parseInt(currBlockObj.transactions ? currBlockObj.transactions.length : 0, 10),
+        block: currBlockObj
+      });
+    });
   }
 
   render() {

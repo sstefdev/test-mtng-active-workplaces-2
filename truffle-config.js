@@ -1,20 +1,25 @@
+const Web3 = require('web3');
+
 module.exports = {
   migrations_directory: "./migrations",
   networks: {
     development: {
-      host: "localhost",
-      port: 8545,
-      network_id: "*" // Match any network id
+      provider: () => new Web3.providers.HttpProvider('https://eth.llamarpc.com'),
+      network_id: 1,
+      gas: 3000000,
+      gasPrice: 10000000000
     },
     testnet: {
-      host: "localhost",
-      port: 8545,
-      network_id: "*" // Match any network id
+      provider: () => new Web3.providers.HttpProvider('https://eth.llamarpc.com'),
+      network_id: 1,
+      gas: 3000000,
+      gasPrice: 10000000000
     },
     mainnet: {
-      host: "localhost",
-      port: 8545,
-      network_id: "*" // Match any network id
+      provider: () => new Web3.providers.HttpProvider('https://eth.llamarpc.com'),
+      network_id: 1,
+      gas: 3000000,
+      gasPrice: 10000000000
     }
   }
 };

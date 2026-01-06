@@ -1,45 +1,96 @@
-/*.App {
-  text-align: center;
-}*/
 .BlockExplorer {
-  background-color: white;
-  height: 100vh;
-  vertical-align:top;
-  color: #0c1a2b;
+  background: transparent;
+  min-height: calc(100vh - 60px);
+  vertical-align: top;
+  color: #fff;
+  padding: 40px 20px;
 }
 
 .logo-header {
-  margin-top: 40px;
+  margin-top: 20px;
+  margin-bottom: 30px;
 }
 
 .App-logo {
   animation: App-logo-spin infinite 20s linear;
-  height: 80px;
+  height: 100px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
 }
 
 .app-header {
-  padding: 20px;
-  color: #0c1a2b;
+  padding: 30px;
+  color: #fff;
   text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.App-header {
-}
-
-.App-title {
-  font-size: 1.5em;
-}
-
-.App-intro {
-  font-size: large;
-}
-
-.block-content {
+.app-header h2 {
+  font-size: 2.5em;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+  margin-bottom: 30px;
 }
 
 .block-table {
-  margin: auto;
-  margin-top: 20px;
+  margin: 30px auto;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.block-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.block-table th {
+  color: #fff;
+  font-weight: 600;
+  padding: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.block-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  color: #212529;
+}
+
+.block-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.block-table tbody tr:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.block-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.block-table a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.block-table a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.tdCenter {
+  text-align: center;
+  font-weight: 600;
+  color: #495057;
 }
 
 @keyframes App-logo-spin {
@@ -47,29 +98,31 @@
   to { transform: rotate(360deg); }
 }
 
+.loader {
+  height: 12em;
+  margin: -6em 0px 0px -6em;
+  padding: 10px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 12em;
+  z-index: 9999;
+}
 
+.loader svg {
+  height: 12em;
+  width: 12em;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
 
- .loader {
- height: 12em;
- margin: -6em 0px 0px -6em;
- padding: 10px;
- position: fixed;
- top: 50%;
- left: 50%;
- width: 12em;
- z-index: 9999;
- }
+.loader svg path {
+  stroke-width: 0px;
+  fill: #667eea;
+  stroke: none;
+}
 
- .loader svg {
- height: 12em;
- width: 12em;
- }
-
- .loader svg path {
- stroke-width: 0px;
- }
-
- .loader svg path {
- fill: #44cbf8;
- stroke: none;
- }
+.loader h3 {
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}

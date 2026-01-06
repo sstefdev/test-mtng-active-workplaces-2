@@ -30,6 +30,9 @@ class App extends Component {
       <li className="pure-menu-item">
         <Link to="/explorer" className="pure-menu-link">Block Explorer</Link>
       </li>
+      <li className="pure-menu-item">
+        <Link to="/statistics" className="pure-menu-link">Statistics</Link>
+      </li>
         <li className="pure-menu-item">
           <Link to="/signup" className="pure-menu-link">Sign Up</Link>
         </li>
